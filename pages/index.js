@@ -1,11 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import Error from "next/error";
 import Layout from "../components/Layout/Layout";
 import { Module } from "../components/Module/Module";
+import Modal from "../components/modal";
 import { getStaticPage } from "../lib/sanity";
 import * as queries from "../lib/sanity/queries";
 
 const Home = ({ data }) => {
+  const [announcementOpen, setAnnouncementOpen] = useState(true);
   const { site, page } = data;
   const hero = page?.modules?.find((module) => module?._type === "hero");
 
@@ -19,9 +21,27 @@ const Home = ({ data }) => {
   }
 
   return (
-    <Layout site={site} page={page}>
-      {hero && <Module index={0} data={hero} />}
-    </Layout>
+    <>
+      <Layout site={site} page={page}>
+        {hero && <Module index={0} data={hero} />}
+      </Layout>
+
+      <Modal
+        isOpen={announcementOpen}
+        onClose={() => setAnnouncementOpen(false)}
+      >
+        <div className="max-w-xl flex flex-col items-center">
+          <h2>We are currently sold out for the rest of the year.</h2>
+          <p className="text-18 sm:text-22 italic">Thank you!</p>
+          <button
+            className="btn is-white modal--toggle"
+            onClick={() => setAnnouncementOpen(false)}
+          >
+            Close
+          </button>
+        </div>
+      </Modal>
+    </>
   );
 };
 
