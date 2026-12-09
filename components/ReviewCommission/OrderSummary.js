@@ -12,6 +12,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { useTheme } from "next-themes";
 import { useAudio } from "@/utils/helpers";
+import { SALES_OPEN } from "../../lib/sales";
 
 const OrderSummary = observer(({ data }) => {
   const { name, colors, isGift, giftMessage, totalPrice } = useDataStore();
@@ -27,6 +28,8 @@ const OrderSummary = observer(({ data }) => {
   const stripePromise = loadStripe(publishableKey);
 
   const createCheckOutSession = async () => {
+    if (!SALES_OPEN) return;
+
     const { image } = data.checkout;
     const trimmedGiftMessage = giftMessage.trim();
     setLoading(true);
@@ -125,8 +128,8 @@ const OrderSummary = observer(({ data }) => {
       <div className="order-summary--row">
         <Button
           onClick={handleCheckout}
-          disabled={loading}
-          label={loading ? "Opening..." : "Checkout"}
+          disabled={!SALES_OPEN || loading}
+          label={SALES_OPEN ? (loading ? "Opening..." : "Checkout") : "Sold out"}
           className="is-active-control"
         />
       </div>
