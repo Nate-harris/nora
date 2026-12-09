@@ -9,11 +9,16 @@ import {
   MAX_NAME_LENGTH,
   MIN_NAME_LENGTH,
 } from "../../lib/pricing";
+import { SALES_OPEN, SOLD_OUT_MESSAGE } from "../../lib/sales";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", ["POST"]);
     return res.status(405).end(`Method ${req.method} Not Allowed`);
+  }
+
+  if (!SALES_OPEN) {
+    return res.status(503).json({ error: SOLD_OUT_MESSAGE });
   }
 
   try {

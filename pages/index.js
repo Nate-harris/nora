@@ -5,9 +5,10 @@ import { Module } from "../components/Module/Module";
 import Modal from "../components/modal";
 import { getStaticPage } from "../lib/sanity";
 import * as queries from "../lib/sanity/queries";
+import { SALES_OPEN } from "../lib/sales";
 
 const Home = ({ data }) => {
-  const [announcementOpen, setAnnouncementOpen] = useState(true);
+  const [announcementOpen, setAnnouncementOpen] = useState(!SALES_OPEN);
   const { site, page } = data;
   const hero = page?.modules?.find((module) => module?._type === "hero");
 
